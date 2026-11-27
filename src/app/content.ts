@@ -55,25 +55,25 @@ const es = {
   },
   pillars: {
     eyebrow: 'Perfil',
-    title: 'Qué hago',
+    title: 'Áreas de especialización',
     items: [
       {
-        title: 'Sistemas seguros desde el inicio',
+        title: 'Desarrollo seguro',
         text: 'Construyo aplicaciones en las que cada persona ve y hace solo lo que le corresponde. La seguridad se piensa desde el primer día, no como un parche al final.',
       },
       {
-        title: 'Infraestructura protegida',
+        title: 'Arquitectura de seguridad',
         text: 'Ordeno servidores y servicios para que nada quede expuesto sin necesidad, y reviso que no haya puntos débiles conocidos.',
       },
       {
-        title: 'Decisiones con números',
+        title: 'Análisis de riesgos y costos',
         text: 'Antes de invertir, comparo opciones y costos: cuánto sale cada alternativa y qué riesgo te evita.',
       },
     ],
   },
   experience: {
     eyebrow: 'Experiencia',
-    title: 'Dónde lo aplico',
+    title: 'Experiencia profesional',
     jobs: [
       {
         role: 'Desarrollador de Software',
@@ -129,7 +129,7 @@ const es = {
   },
   projects: {
     eyebrow: 'Proyectos',
-    title: 'Trabajo que se puede ver',
+    title: 'Proyectos destacados',
     items: [
       {
         id: 'inmobiliario',
@@ -167,7 +167,7 @@ const es = {
   },
   labs: {
     eyebrow: 'Laboratorios',
-    title: 'Práctica en ciberseguridad',
+    title: 'Laboratorios de ciberseguridad',
     note: 'Prácticas de la Diplomatura en Ciberseguridad (Universidad de Palermo, 2026), hechas en entornos de prueba y con informe propio. Es formación, no experiencia laboral.',
     items: [
       {
@@ -210,7 +210,7 @@ const es = {
   },
   skills: {
     eyebrow: 'Habilidades',
-    title: 'Herramientas',
+    title: 'Competencias técnicas',
     groups: [
       { title: 'Seguridad aplicada', items: ['OAuth2 / OpenID Connect', 'Keycloak', 'RBAC', 'Gestión de sesiones', 'Mínimo privilegio', 'Segmentación de redes', 'Escaneo de vulnerabilidades', 'VPN'] },
       { title: 'Seguridad ofensiva y forense (laboratorio)', items: ['Kali Linux', 'Nmap', 'Wireshark', 'Nessus', 'Metasploit', 'Burp Suite', 'pfSense', 'FTK Imager', 'Volatility'] },
@@ -222,7 +222,7 @@ const es = {
   },
   education: {
     eyebrow: 'Formación',
-    title: 'Estudios',
+    title: 'Formación académica',
     items: [
       { title: 'Diplomatura en Ciberseguridad', place: 'Universidad de Palermo · Facultad de Ingeniería', period: '2026 · 96 horas', detail: 'Protección de redes, pruebas de intrusión, investigación de incidentes, seguridad en la nube e inteligencia artificial.' },
       { title: 'Técnico Universitario en Programación', place: 'Universidad Tecnológica Nacional (UTN)', period: '2024 – 2025', detail: 'Recibido en término.' },
@@ -230,19 +230,19 @@ const es = {
     languages: 'Idiomas: español nativo · inglés intermedio (B1-B2), lectura técnica fluida.',
   },
   services: {
-    eyebrow: 'Freelance',
-    title: '¿Tenés un proyecto?',
-    text: 'También tomo proyectos freelance. Analizo tu caso sin costo y te paso un presupuesto claro.',
+    eyebrow: 'Servicios',
+    title: 'Servicios profesionales',
+    text: 'Desarrollo proyectos a medida para empresas y emprendedores, con un análisis inicial sin costo y un presupuesto claro.',
     items: [
-      { title: 'Sitios y páginas comerciales', text: 'Rápidos, en varios idiomas y pensados para que el visitante haga lo que tiene que hacer: consultar, agendar o comprar.' },
-      { title: 'Sistemas a medida', text: 'Aplicaciones web y herramientas de gestión que reemplazan planillas, papeles y tareas manuales.' },
-      { title: 'Seguridad para tu sistema', text: 'Reviso quién puede entrar, qué puede ver cada uno y dónde están tus datos, y lo ordeno para que estén protegidos.' },
+      { title: 'Desarrollo web', text: 'Rápidos, en varios idiomas y pensados para que el visitante haga lo que tiene que hacer: consultar, agendar o comprar.' },
+      { title: 'Software a medida', text: 'Aplicaciones web y herramientas de gestión que reemplazan planillas, papeles y tareas manuales.' },
+      { title: 'Seguridad de aplicaciones', text: 'Reviso quién puede entrar, qué puede ver cada uno y dónde están tus datos, y lo ordeno para que estén protegidos.' },
     ],
   },
   contact: {
     eyebrow: 'Contacto',
-    title: 'Hablemos',
-    text: 'Si querés hablar de ciberseguridad, desarrollo seguro o un proyecto freelance, escribime.',
+    title: 'Trabajemos juntos',
+    text: 'Para oportunidades laborales, consultas o nuevos proyectos, escribime.',
     email: 'Email',
     linkedin: 'LinkedIn',
     github: 'GitHub',
@@ -277,25 +277,25 @@ const en: Content = {
   },
   pillars: {
     eyebrow: 'Profile',
-    title: 'What I do',
+    title: 'Areas of expertise',
     items: [
       {
-        title: 'Secure systems from day one',
+        title: 'Secure development',
         text: 'I build applications where each person sees and does only what they should. Security is planned from the start, not patched on at the end.',
       },
       {
-        title: 'Protected infrastructure',
+        title: 'Security architecture',
         text: 'I organize servers and services so nothing is exposed without need, and I check for known weak spots.',
       },
       {
-        title: 'Decisions backed by numbers',
+        title: 'Risk and cost analysis',
         text: 'Before investing, I compare options and costs: what each alternative costs and which risk it prevents.',
       },
     ],
   },
   experience: {
     eyebrow: 'Experience',
-    title: 'Where I apply it',
+    title: 'Professional experience',
     jobs: [
       {
         role: 'Software Developer',
@@ -351,7 +351,7 @@ const en: Content = {
   },
   projects: {
     eyebrow: 'Projects',
-    title: 'Work you can see',
+    title: 'Selected projects',
     items: [
       {
         id: 'inmobiliario',
@@ -389,7 +389,7 @@ const en: Content = {
   },
   labs: {
     eyebrow: 'Labs',
-    title: 'Cybersecurity practice',
+    title: 'Cybersecurity labs',
     note: 'Exercises from the Cybersecurity Diploma (Universidad de Palermo, 2026), done in test environments with my own reports. This is training, not work experience.',
     items: [
       {
@@ -432,7 +432,7 @@ const en: Content = {
   },
   skills: {
     eyebrow: 'Skills',
-    title: 'Tools',
+    title: 'Technical skills',
     groups: [
       { title: 'Applied security', items: ['OAuth2 / OpenID Connect', 'Keycloak', 'RBAC', 'Session management', 'Least privilege', 'Network segmentation', 'Vulnerability scanning', 'VPN'] },
       { title: 'Offensive security and forensics (lab)', items: ['Kali Linux', 'Nmap', 'Wireshark', 'Nessus', 'Metasploit', 'Burp Suite', 'pfSense', 'FTK Imager', 'Volatility'] },
@@ -444,7 +444,7 @@ const en: Content = {
   },
   education: {
     eyebrow: 'Education',
-    title: 'Studies',
+    title: 'Academic background',
     items: [
       { title: 'Cybersecurity Diploma', place: 'Universidad de Palermo · School of Engineering', period: '2026 · 96 hours', detail: 'Network protection, penetration testing, incident investigation, cloud security and artificial intelligence.' },
       { title: 'Associate Degree in Programming (Técnico Universitario en Programación)', place: 'Universidad Tecnológica Nacional (UTN)', period: '2024 – 2025', detail: 'Completed on schedule.' },
@@ -452,19 +452,19 @@ const en: Content = {
     languages: 'Languages: Spanish (native) · English intermediate (B1-B2), fluent technical reading.',
   },
   services: {
-    eyebrow: 'Freelance',
-    title: 'Have a project?',
-    text: 'I also take on freelance work. I review your case at no cost and send you a clear quote.',
+    eyebrow: 'Servicios',
+    title: 'Professional services',
+    text: 'I build custom projects for companies and entrepreneurs, with a free initial assessment and a clear quote.',
     items: [
-      { title: 'Websites and sales pages', text: 'Fast, multilingual and built so visitors do what they came for: ask, book or buy.' },
-      { title: 'Custom systems', text: 'Web applications and management tools that replace spreadsheets, paperwork and manual tasks.' },
-      { title: 'Security for your system', text: 'I review who can get in, what each person can see and where your data lives, and set it up so it stays protected.' },
+      { title: 'Web development', text: 'Fast, multilingual and built so visitors do what they came for: ask, book or buy.' },
+      { title: 'Custom software', text: 'Web applications and management tools that replace spreadsheets, paperwork and manual tasks.' },
+      { title: 'Application security', text: 'I review who can get in, what each person can see and where your data lives, and set it up so it stays protected.' },
     ],
   },
   contact: {
     eyebrow: 'Contact',
-    title: "Let's talk",
-    text: 'If you want to talk about cybersecurity, secure development or a freelance project, drop me a line.',
+    title: "Let's work together",
+    text: 'For job opportunities, inquiries or new projects, get in touch.',
     email: 'Email',
     linkedin: 'LinkedIn',
     github: 'GitHub',
