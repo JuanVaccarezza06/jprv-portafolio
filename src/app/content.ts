@@ -23,9 +23,30 @@ export interface Project {
   // URL del repositorio cuando sea público; mientras tanto se muestra `repoNote`.
   repo?: string;
   repoNote?: string;
+  // Reel vertical (9:16) que se muestra dentro de un celular al lado del proyecto.
+  reel?: Reel;
+}
+
+export interface Reel {
+  mp4: string;
+  poster: string;
+}
+
+export interface Education {
+  icon: 'shield' | 'code';
+  highlight?: boolean;
+  badge: string;
+  title: string;
+  place: string;
+  period: string;
+  stats: { value: string; label: string }[];
+  modules: string[];
+  detail: string;
+  certificate?: { url: string; alt: string };
 }
 
 export interface Lab {
+  area: string;
   title: string;
   summary: string;
   tools: string[];
@@ -35,9 +56,10 @@ export interface Lab {
 const es = {
   meta: { role: 'Security Engineer', location: 'Mar del Plata, Argentina' },
   nav: [
-    { id: 'perfil', label: 'Perfil' },
+    { id: 'perfil', label: 'Qué hago' },
     { id: 'experiencia', label: 'Experiencia' },
     { id: 'proyectos', label: 'Proyectos' },
+    { id: 'formacion', label: 'Formación' },
     { id: 'laboratorios', label: 'Laboratorios' },
     { id: 'contacto', label: 'Contacto' },
   ],
@@ -54,21 +76,14 @@ const es = {
     },
   },
   pillars: {
-    eyebrow: 'Perfil',
-    title: 'Áreas de especialización',
+    eyebrow: 'Qué hago',
+    title: 'Servicios y especialización',
+    note: 'Para empresas y emprendedores: análisis inicial sin costo y presupuesto claro.',
     items: [
-      {
-        title: 'Desarrollo seguro',
-        text: 'Construyo aplicaciones en las que cada persona ve y hace solo lo que le corresponde. La seguridad se piensa desde el primer día, no como un parche al final.',
-      },
-      {
-        title: 'Arquitectura de seguridad',
-        text: 'Ordeno servidores y servicios para que nada quede expuesto sin necesidad, y reviso que no haya puntos débiles conocidos.',
-      },
-      {
-        title: 'Análisis de riesgos y costos',
-        text: 'Antes de invertir, comparo opciones y costos: cuánto sale cada alternativa y qué riesgo te evita.',
-      },
+      { title: 'Desarrollo web', text: 'Landing pages y sitios rápidos, en varios idiomas, pensados para que el visitante consulte, agende o compre.' },
+      { title: 'Sistemas a medida', text: 'Gestión, stock y e-commerce: aplicaciones web que reemplazan planillas, papeles y tareas manuales.' },
+      { title: 'Seguridad de aplicaciones', text: 'Cada persona ve y hace solo lo que le corresponde, y nada queda expuesto sin necesidad. La seguridad se piensa desde el primer día.' },
+      { title: 'Análisis de riesgos y costos', text: 'Antes de invertir, comparo opciones: cuánto sale cada alternativa y qué riesgo te evita.' },
     ],
   },
   experience: {
@@ -80,7 +95,7 @@ const es = {
         company: 'Confidencial',
         period: 'Mayo 2026 – Actualidad',
         meta: 'Jornada parcial · Híbrido · Mar del Plata',
-        summary: 'Proyecto de software con inteligencia artificial (computer vision).',
+        summary: 'Desarrollo de un producto de software dentro de un equipo de tecnología.',
         blocks: [
           {
             title: 'Ciberseguridad',
@@ -101,9 +116,9 @@ const es = {
             points: [
               'Empaqueté el sistema completo para que se instale igual en cualquier servidor, de forma automática.',
               'Desarrollé de punta a punta funcionalidades que conectan distintos servicios del sistema.',
-              'Optimicé el procesamiento para aprovechar la placa de video (GPU) y ganar velocidad.',
+              'Optimicé el rendimiento de los procesos más exigentes del sistema.',
               'Armé paneles de monitoreo del sistema y una herramienta de pruebas.',
-              'Configuré acceso remoto seguro a través de una conexión privada (VPN).',
+              'Configuré accesos seguros para el equipo de trabajo.',
             ],
           },
         ],
@@ -147,6 +162,7 @@ const es = {
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
         repoNote: 'Repositorio público próximamente',
+        reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
         id: 'kiwitoken',
@@ -162,82 +178,58 @@ const es = {
         ],
         stack: ['React', 'Next.js', 'Vercel'],
         link: { label: 'Ver sitio', url: 'https://kiwitoken.online/es' },
+        reel: { mp4: 'reels/kiwitoken.mp4', poster: 'reels/kiwitoken.jpg' },
       },
     ] as Project[],
   },
   labs: {
     eyebrow: 'Laboratorios',
     title: 'Laboratorios de ciberseguridad',
-    note: 'Prácticas de la Diplomatura en Ciberseguridad (Universidad de Palermo, 2026), hechas en entornos de prueba y con informe propio. Es formación, no experiencia laboral.',
+    note: 'Prácticas de la diplomatura en entornos de prueba, con informe propio. Es formación, no experiencia laboral.',
     items: [
-      {
-        title: 'Investigación de una computadora infectada',
-        summary:
-          'Analicé la memoria de una computadora infectada con un troyano bancario y reconstruí el ataque paso a paso: el PDF malicioso, la falla que aprovechó, cómo se escondió en el sistema y a qué servidor enviaba los datos. Cerré con recomendaciones para evitarlo.',
-        tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'],
-        featured: true,
-      },
-      {
-        title: 'Espionaje dentro de una red',
-        summary:
-          'Me interpuse entre dos equipos de la misma red y leí su tráfico sin que lo notaran. Identifiqué los rastros que deja el ataque para poder detectarlo.',
-        tools: ['Man-in-the-Middle', 'Ettercap', 'Wireshark'],
-      },
-      {
-        title: 'Caída de un sitio web por saturación',
-        summary:
-          'Dejé fuera de servicio un servidor web agotando sus recursos, sin necesidad de saturar la conexión, y estudié cómo detectarlo a tiempo.',
-        tools: ['DoS', 'GoldenEye', 'Wireshark'],
-      },
-      {
-        title: 'Fortaleza de contraseñas',
-        summary:
-          'Puse a prueba contraseñas guardadas con un método antiguo. Conclusión: ese método es débil y lo que más protege es una contraseña robusta.',
-        tools: ['Hashcat', 'MD5'],
-      },
-      {
-        title: 'Reconocimiento de una red',
-        summary: 'Relevé qué equipos y servicios había en una red y qué tráfico circulaba, y lo documenté en un informe.',
-        tools: ['Nmap', 'Wireshark'],
-      },
-      {
-        title: 'Riesgo, nube e inteligencia artificial',
-        summary:
-          'Cómo calcular cuánto puede costar un incidente para justificar la inversión en seguridad, quién es responsable de qué en la nube y qué exige la normativa del Banco Central.',
-        tools: ['Zero Trust', 'NIST', 'BCRA A 7724'],
-      },
+      { area: 'Forense', title: 'Investigación de una computadora infectada', summary: 'Reconstruí desde la memoria un ataque de troyano bancario: cómo entró, cómo se escondió y adónde enviaba los datos.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
+      { area: 'Redes', title: 'Espionaje dentro de una red', summary: 'Intercepté el tráfico entre dos equipos sin que lo notaran y documenté cómo detectarlo.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
+      { area: 'Ataque', title: 'Caída de un sitio por saturación', summary: 'Dejé fuera de servicio un servidor web agotando sus recursos y estudié cómo detectarlo a tiempo.', tools: ['DoS', 'GoldenEye'] },
+      { area: 'Contraseñas', title: 'Fortaleza de contraseñas', summary: 'Rompí contraseñas guardadas con un método antiguo: lo que más protege es una contraseña robusta.', tools: ['Hashcat', 'MD5'] },
+      { area: 'Reconocimiento', title: 'Relevamiento de una red', summary: 'Mapeé equipos, servicios y tráfico de una red y lo documenté en un informe.', tools: ['Nmap', 'Wireshark'] },
+      { area: 'Riesgo', title: 'Riesgo, nube e IA', summary: 'Cuánto puede costar un incidente, quién responde por qué en la nube y qué pide el BCRA.', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
     ] as Lab[],
-  },
-  skills: {
-    eyebrow: 'Habilidades',
-    title: 'Competencias técnicas',
-    groups: [
-      { title: 'Seguridad aplicada', items: ['OAuth2 / OpenID Connect', 'Keycloak', 'RBAC', 'Gestión de sesiones', 'Mínimo privilegio', 'Segmentación de redes', 'Escaneo de vulnerabilidades', 'VPN'] },
-      { title: 'Seguridad ofensiva y forense (laboratorio)', items: ['Kali Linux', 'Nmap', 'Wireshark', 'Nessus', 'Metasploit', 'Burp Suite', 'pfSense', 'FTK Imager', 'Volatility'] },
-      { title: 'Marcos y normas', items: ['OWASP Top 10', 'NIST SP 800-207', 'CISA Secure by Design', 'CSA Top Threats', 'BCRA A 7724'] },
-      { title: 'Backend y datos', items: ['Java', 'Spring Boot', 'Python', 'APIs REST', 'PostgreSQL', 'MySQL', 'Kafka'] },
-      { title: 'Infraestructura', items: ['Docker', 'Docker Compose', 'nginx', 'Linux', 'Grafana', 'Prometheus', 'Git'] },
-      { title: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript', 'Tailwind'] },
-    ],
   },
   education: {
     eyebrow: 'Formación',
     title: 'Formación académica',
+    lead: 'Programador recibido en la UTN y egresado de la Diplomatura en Ciberseguridad de la Universidad de Palermo.',
     items: [
-      { title: 'Diplomatura en Ciberseguridad', place: 'Universidad de Palermo · Facultad de Ingeniería', period: '2026 · 96 horas', detail: 'Protección de redes, pruebas de intrusión, investigación de incidentes, seguridad en la nube e inteligencia artificial.' },
-      { title: 'Técnico Universitario en Programación', place: 'Universidad Tecnológica Nacional (UTN)', period: '2024 – 2025', detail: 'Recibido en término.' },
-    ],
-    languages: 'Idiomas: español nativo · inglés intermedio (B1-B2), lectura técnica fluida.',
-  },
-  services: {
-    eyebrow: 'Servicios',
-    title: 'Servicios profesionales',
-    text: 'Desarrollo proyectos a medida para empresas y emprendedores, con un análisis inicial sin costo y un presupuesto claro.',
-    items: [
-      { title: 'Desarrollo web', text: 'Rápidos, en varios idiomas y pensados para que el visitante haga lo que tiene que hacer: consultar, agendar o comprar.' },
-      { title: 'Software a medida', text: 'Aplicaciones web y herramientas de gestión que reemplazan planillas, papeles y tareas manuales.' },
-      { title: 'Seguridad de aplicaciones', text: 'Reviso quién puede entrar, qué puede ver cada uno y dónde están tus datos, y lo ordeno para que estén protegidos.' },
-    ],
+      {
+        icon: 'code',
+        highlight: true,
+        badge: 'Recibido en término · título en trámite',
+        title: 'Técnico Universitario en Programación',
+        place: 'Universidad Tecnológica Nacional (UTN)',
+        period: '2025',
+        stats: [
+          { value: '1', label: 'proyecto final para un cliente real' },
+        ],
+        modules: [],
+        detail: 'Proyecto final: sistema de gestión inmobiliaria, hecho solo y de punta a punta.',
+      },
+      {
+        icon: 'shield',
+        badge: 'Egresado · 2026',
+        title: 'Diplomatura en Ciberseguridad',
+        place: 'Universidad de Palermo · Facultad de Ingeniería',
+        period: '2026',
+        stats: [
+          { value: '4', label: 'módulos' },
+          { value: '6', label: 'prácticas con informe' },
+        ],
+        modules: ['Redes y perímetro', 'Ethical hacking', 'Forense', 'Nube, IA y gobierno'],
+        certificate: { url: 'certificados/diplomatura-ciberseguridad-up.webp', alt: 'Certificado de la Diplomatura en Ciberseguridad, Universidad de Palermo' },
+        detail: '',
+      },
+    ] as Education[],
+    languagesLabel: 'Idiomas',
+    languages: ['Español · nativo', 'Inglés · B1-B2, lectura técnica fluida'],
   },
   contact: {
     eyebrow: 'Contacto',
@@ -249,7 +241,7 @@ const es = {
     copy: 'Copiar',
     copied: 'Copiado',
   },
-  ui: { menu: 'Abrir menú', lang: 'Idioma', present: 'Actualidad', back: 'Volver arriba' },
+  ui: { menu: 'Abrir menú', lang: 'Idioma', present: 'Actualidad', back: 'Volver arriba', certificate: 'Ver certificado', close: 'Cerrar', watchReel: 'Ver reel', mute: 'Silenciar', unmute: 'Activar sonido' },
 };
 
 type Content = typeof es;
@@ -257,9 +249,10 @@ type Content = typeof es;
 const en: Content = {
   meta: { role: 'Security Engineer', location: 'Mar del Plata, Argentina' },
   nav: [
-    { id: 'perfil', label: 'Profile' },
+    { id: 'perfil', label: 'What I do' },
     { id: 'experiencia', label: 'Experience' },
     { id: 'proyectos', label: 'Projects' },
+    { id: 'formacion', label: 'Education' },
     { id: 'laboratorios', label: 'Labs' },
     { id: 'contacto', label: 'Contact' },
   ],
@@ -276,21 +269,14 @@ const en: Content = {
     },
   },
   pillars: {
-    eyebrow: 'Profile',
-    title: 'Areas of expertise',
+    eyebrow: 'What I do',
+    title: 'Services and expertise',
+    note: 'For companies and entrepreneurs: free initial assessment and a clear quote.',
     items: [
-      {
-        title: 'Secure development',
-        text: 'I build applications where each person sees and does only what they should. Security is planned from the start, not patched on at the end.',
-      },
-      {
-        title: 'Security architecture',
-        text: 'I organize servers and services so nothing is exposed without need, and I check for known weak spots.',
-      },
-      {
-        title: 'Risk and cost analysis',
-        text: 'Before investing, I compare options and costs: what each alternative costs and which risk it prevents.',
-      },
+      { title: 'Web development', text: 'Fast landing pages and websites, multilingual, built so visitors ask, book or buy.' },
+      { title: 'Custom systems', text: 'Management, inventory and e-commerce: web apps that replace spreadsheets, paperwork and manual tasks.' },
+      { title: 'Application security', text: 'Each person sees and does only what they should, and nothing is exposed without need. Security is planned from day one.' },
+      { title: 'Risk and cost analysis', text: 'Before investing, I compare options: what each alternative costs and which risk it prevents.' },
     ],
   },
   experience: {
@@ -302,7 +288,7 @@ const en: Content = {
         company: 'Confidential',
         period: 'May 2026 – Present',
         meta: 'Part-time · Hybrid · Mar del Plata',
-        summary: 'AI software project (computer vision).',
+        summary: 'Building a software product within a technology team.',
         blocks: [
           {
             title: 'Cybersecurity',
@@ -323,9 +309,9 @@ const en: Content = {
             points: [
               'Packaged the whole system so it installs the same way on any server, automatically.',
               'Built end-to-end features that connect different services of the system.',
-              'Optimized processing to use the graphics card (GPU) and run faster.',
+              'Improved the performance of the most demanding processes in the system.',
               'Set up system monitoring dashboards, plus a testing tool.',
-              'Configured secure remote access over a private connection (VPN).',
+              'Set up secure access for the team.',
             ],
           },
         ],
@@ -369,6 +355,7 @@ const en: Content = {
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
         repoNote: 'Public repository coming soon',
+        reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
         id: 'kiwitoken',
@@ -384,82 +371,58 @@ const en: Content = {
         ],
         stack: ['React', 'Next.js', 'Vercel'],
         link: { label: 'Visit site', url: 'https://kiwitoken.online/es' },
+        reel: { mp4: 'reels/kiwitoken.mp4', poster: 'reels/kiwitoken.jpg' },
       },
     ],
   },
   labs: {
     eyebrow: 'Labs',
     title: 'Cybersecurity labs',
-    note: 'Exercises from the Cybersecurity Diploma (Universidad de Palermo, 2026), done in test environments with my own reports. This is training, not work experience.',
+    note: 'Diploma exercises in test environments, each with my own report. This is training, not work experience.',
     items: [
-      {
-        title: 'Investigating an infected computer',
-        summary:
-          'I analyzed the memory of a computer infected with a banking trojan and rebuilt the attack step by step: the malicious PDF, the flaw it exploited, how it hid in the system and which server it sent data to. Closed with recommendations to prevent it.',
-        tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'],
-        featured: true,
-      },
-      {
-        title: 'Eavesdropping inside a network',
-        summary:
-          'I placed myself between two computers on the same network and read their traffic without them noticing. Identified the traces the attack leaves so it can be detected.',
-        tools: ['Man-in-the-Middle', 'Ettercap', 'Wireshark'],
-      },
-      {
-        title: 'Taking a website down by overload',
-        summary:
-          'I knocked a web server offline by exhausting its resources, without flooding the connection, and studied how to detect it in time.',
-        tools: ['DoS', 'GoldenEye', 'Wireshark'],
-      },
-      {
-        title: 'Password strength',
-        summary:
-          'I tested passwords stored with an outdated method. Takeaway: that method is weak and a strong password is what protects you most.',
-        tools: ['Hashcat', 'MD5'],
-      },
-      {
-        title: 'Network reconnaissance',
-        summary: 'I mapped which devices and services were on a network and what traffic flowed through it, and documented it in a report.',
-        tools: ['Nmap', 'Wireshark'],
-      },
-      {
-        title: 'Risk, cloud and artificial intelligence',
-        summary:
-          'How to estimate what an incident could cost to justify security spending, who is responsible for what in the cloud, and what Argentine central bank regulation requires.',
-        tools: ['Zero Trust', 'NIST', 'BCRA A 7724'],
-      },
-    ],
-  },
-  skills: {
-    eyebrow: 'Skills',
-    title: 'Technical skills',
-    groups: [
-      { title: 'Applied security', items: ['OAuth2 / OpenID Connect', 'Keycloak', 'RBAC', 'Session management', 'Least privilege', 'Network segmentation', 'Vulnerability scanning', 'VPN'] },
-      { title: 'Offensive security and forensics (lab)', items: ['Kali Linux', 'Nmap', 'Wireshark', 'Nessus', 'Metasploit', 'Burp Suite', 'pfSense', 'FTK Imager', 'Volatility'] },
-      { title: 'Frameworks and standards', items: ['OWASP Top 10', 'NIST SP 800-207', 'CISA Secure by Design', 'CSA Top Threats', 'BCRA A 7724'] },
-      { title: 'Backend and data', items: ['Java', 'Spring Boot', 'Python', 'REST APIs', 'PostgreSQL', 'MySQL', 'Kafka'] },
-      { title: 'Infrastructure', items: ['Docker', 'Docker Compose', 'nginx', 'Linux', 'Grafana', 'Prometheus', 'Git'] },
-      { title: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript', 'Tailwind'] },
+      { area: 'Forensics', title: 'Investigating an infected computer', summary: 'Rebuilt a banking-trojan attack from memory: how it got in, how it hid and where it sent the data.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
+      { area: 'Network', title: 'Eavesdropping inside a network', summary: 'Intercepted traffic between two computers unnoticed and documented how to detect it.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
+      { area: 'Attack', title: 'Taking a site down by overload', summary: 'Knocked a web server offline by exhausting its resources and studied how to detect it early.', tools: ['DoS', 'GoldenEye'] },
+      { area: 'Passwords', title: 'Password strength', summary: 'Cracked passwords stored with an outdated method: a strong password is what protects you most.', tools: ['Hashcat', 'MD5'] },
+      { area: 'Recon', title: 'Network reconnaissance', summary: 'Mapped devices, services and traffic on a network and documented it in a report.', tools: ['Nmap', 'Wireshark'] },
+      { area: 'Risk', title: 'Risk, cloud and AI', summary: 'What an incident can cost, who is responsible for what in the cloud and what Argentine banking rules require.', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
     ],
   },
   education: {
     eyebrow: 'Education',
     title: 'Academic background',
+    lead: 'Programming graduate from UTN and Cybersecurity Diploma graduate from Universidad de Palermo.',
     items: [
-      { title: 'Cybersecurity Diploma', place: 'Universidad de Palermo · School of Engineering', period: '2026 · 96 hours', detail: 'Network protection, penetration testing, incident investigation, cloud security and artificial intelligence.' },
-      { title: 'Associate Degree in Programming (Técnico Universitario en Programación)', place: 'Universidad Tecnológica Nacional (UTN)', period: '2024 – 2025', detail: 'Completed on schedule.' },
+      {
+        icon: 'code',
+        highlight: true,
+        badge: 'Completed on schedule · diploma in process',
+        title: 'Associate Degree in Programming',
+        place: 'Universidad Tecnológica Nacional (UTN) · Técnico Universitario en Programación',
+        period: '2025',
+        stats: [
+          { value: '1', label: 'final project for a real client' },
+        ],
+        modules: [],
+        detail: 'Final project: real estate management system, built solo, end to end.',
+      },
+      {
+        icon: 'shield',
+        badge: 'Graduated · 2026',
+        title: 'Cybersecurity Diploma',
+        place: 'Universidad de Palermo · School of Engineering',
+        period: '2026',
+        stats: [
+          { value: '4', label: 'modules' },
+          { value: '6', label: 'hands-on labs with reports' },
+        ],
+        modules: ['Network & perimeter', 'Ethical hacking', 'Forensics', 'Cloud, AI & governance'],
+        certificate: { url: 'certificados/diplomatura-ciberseguridad-up.webp', alt: 'Cybersecurity Diploma certificate, Universidad de Palermo' },
+        detail: '',
+      },
     ],
-    languages: 'Languages: Spanish (native) · English intermediate (B1-B2), fluent technical reading.',
-  },
-  services: {
-    eyebrow: 'Servicios',
-    title: 'Professional services',
-    text: 'I build custom projects for companies and entrepreneurs, with a free initial assessment and a clear quote.',
-    items: [
-      { title: 'Web development', text: 'Fast, multilingual and built so visitors do what they came for: ask, book or buy.' },
-      { title: 'Custom software', text: 'Web applications and management tools that replace spreadsheets, paperwork and manual tasks.' },
-      { title: 'Application security', text: 'I review who can get in, what each person can see and where your data lives, and set it up so it stays protected.' },
-    ],
+    languagesLabel: 'Languages',
+    languages: ['Spanish · native', 'English · B1-B2, fluent technical reading'],
   },
   contact: {
     eyebrow: 'Contact',
@@ -471,7 +434,7 @@ const en: Content = {
     copy: 'Copy',
     copied: 'Copied',
   },
-  ui: { menu: 'Open menu', lang: 'Language', present: 'Present', back: 'Back to top' },
+  ui: { menu: 'Open menu', lang: 'Language', present: 'Present', back: 'Back to top', certificate: 'View certificate', close: 'Close', watchReel: 'Watch reel', mute: 'Mute', unmute: 'Unmute' },
 };
 
 export const CONTENT = { es, en };
