@@ -252,7 +252,7 @@ type Content = typeof es;
 const en: Content = {
   meta: { role: 'Software Developer', roleShort: 'Software Developer', location: 'Mar del Plata, Argentina' },
   nav: [
-    { id: 'perfil', label: 'What I do' },
+    { id: 'perfil', label: 'What I do for a living' },
     { id: 'experiencia', label: 'Experience' },
     { id: 'proyectos', label: 'Projects' },
     { id: 'formacion', label: 'Education' },
@@ -272,7 +272,7 @@ const en: Content = {
     },
   },
   pillars: {
-    eyebrow: 'What I do',
+    eyebrow: 'What I do for a living',
     title: 'Services and expertise',
     note: 'For companies and entrepreneurs: free initial assessment and a clear quote.',
     items: [
