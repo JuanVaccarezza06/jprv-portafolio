@@ -8,7 +8,7 @@ export const LINKS = {
   email: 'juanpirvaccarezza@gmail.com',
   linkedin: 'https://www.linkedin.com/in/juanpablovaccarezza/',
   // Poner la URL cuando haya repositorios públicos.
-  github: null as string | null,
+  github: 'https://github.com/JuanVaccarezza06' as string | null,
 };
 
 export interface Project {
@@ -54,7 +54,7 @@ export interface Lab {
 }
 
 const es = {
-  meta: { role: 'Security Engineer', location: 'Mar del Plata, Argentina' },
+  meta: { role: 'Desarrollador de software', roleShort: 'Desarrollador de software', location: 'Mar del Plata, Argentina' },
   nav: [
     { id: 'perfil', label: 'Qué hago' },
     { id: 'experiencia', label: 'Experiencia' },
@@ -64,13 +64,13 @@ const es = {
     { id: 'contacto', label: 'Contacto' },
   ],
   hero: {
-    tagline: 'Desarrollo seguro · Arquitectura de seguridad · Análisis de riesgos y costos de infraestructura',
+    tagline: 'Páginas web · Sistemas a medida · Seguridad informática',
     intro:
-      'Desarrollo sistemas web y me ocupo de que sean seguros: que solo entre quien tiene que entrar, que tus datos estén protegidos y que cada peso invertido en tecnología tenga sentido.',
+      'Desarrollo páginas web y sistemas a medida para empresas y emprendedores, con la seguridad como prioridad: que solo acceda quien corresponde, que la información esté protegida y que cada peso invertido en tecnología tenga sentido.',
     ctaPrimary: 'Ver experiencia',
     ctaSecondary: 'Contactar',
     terminal: {
-      role: 'Security Engineer',
+      role: 'desarrollador-de-software',
       studies: ['diplomatura-ciberseguridad (UP, 2026)', 'tecnico-programacion (UTN, 2025)'],
       status: 'construyendo sistemas seguros',
     },
@@ -82,8 +82,8 @@ const es = {
     items: [
       { title: 'Desarrollo web', text: 'Landing pages y sitios rápidos, en varios idiomas, pensados para que el visitante consulte, agende o compre.' },
       { title: 'Sistemas a medida', text: 'Gestión, stock y e-commerce: aplicaciones web que reemplazan planillas, papeles y tareas manuales.' },
-      { title: 'Seguridad de aplicaciones', text: 'Cada persona ve y hace solo lo que le corresponde, y nada queda expuesto sin necesidad. La seguridad se piensa desde el primer día.' },
-      { title: 'Análisis de riesgos y costos', text: 'Antes de invertir, comparo opciones: cuánto sale cada alternativa y qué riesgo te evita.' },
+      { title: 'Seguridad informática', text: 'Protejo tu web o tu sistema: cada persona ve y hace solo lo que le corresponde, y nada queda expuesto sin necesidad.' },
+      { title: 'Asesoramiento antes de invertir', text: 'Te ayudo a decidir: cuánto sale cada alternativa, qué conviene y qué riesgos te evita.' },
     ],
   },
   experience: {
@@ -95,29 +95,29 @@ const es = {
         company: 'Confidencial',
         period: 'Mayo 2026 – Actualidad',
         meta: 'Jornada parcial · Híbrido · Mar del Plata',
-        summary: 'Desarrollo de un producto de software dentro de un equipo de tecnología.',
+        summary: 'Desarrollo de un sistema de visión por computadora con arquitectura de microservicios, dentro de un equipo de tecnología.',
         blocks: [
           {
             title: 'Ciberseguridad',
             period: 'Desde octubre 2026',
             points: [
               'Diseñé e implementé cómo ingresan los usuarios al sistema: inicio de sesión seguro, con cuentas externas y permisos según el rol de cada persona.',
-              'Separé los servicios internos para que solo quede expuesto lo necesario, y saqué las contraseñas y claves del código.',
+              'Dejé ocultas las partes internas del sistema para que solo se vea lo necesario, y guardé las contraseñas y claves en un lugar seguro.',
               'Limité los permisos de la base de datos para que cada parte del sistema acceda solo a lo que necesita.',
               'Sumé cierre de sesión por dispositivo, recuperación de contraseña y alta de usuarios solo por invitación.',
-              'Revisé el sistema en busca de vulnerabilidades conocidas y ordené qué corregir primero según su impacto.',
+              'Busqué fallas de seguridad conocidas y ordené cuáles corregir primero según el daño que podían causar.',
               'Comparé costos de servidores con mediciones propias para que el equipo decidiera con datos.',
               'Presenté la estrategia de seguridad a la dirección técnica y a clientes.',
             ],
           },
           {
-            title: 'Desarrollo y plataforma',
+            title: 'Desarrollo e infraestructura',
             period: 'Mayo – octubre 2026',
             points: [
               'Empaqueté el sistema completo para que se instale igual en cualquier servidor, de forma automática.',
-              'Desarrollé de punta a punta funcionalidades que conectan distintos servicios del sistema.',
-              'Optimicé el rendimiento de los procesos más exigentes del sistema.',
-              'Armé paneles de monitoreo del sistema y una herramienta de pruebas.',
+              'Desarrollé funcionalidades de punta a punta en una arquitectura de microservicios que se comunican por eventos.',
+              'Optimicé el procesamiento de imágenes para aprovechar la placa de video (GPU).',
+              'Armé pantallas para ver en todo momento cómo funciona el sistema, y una herramienta para probarlo.',
               'Configuré accesos seguros para el equipo de trabajo.',
             ],
           },
@@ -134,7 +134,7 @@ const es = {
             title: '',
             period: '',
             points: [
-              'Página comercial para KiwiToken, plataforma de inversión agrícola, pensada para que un visitante agende una reunión desde el celular en menos de un minuto.',
+              'Página comercial para KiwiToken, plataforma de inversión agrícola, pensada para que el visitante conozca el proyecto y agende una reunión desde el celular.',
               'Sistema de control de ingresos y egresos para una empresa de construcción, que reemplazó el registro en papel y suma copias de respaldo.',
             ],
           },
@@ -161,7 +161,7 @@ const es = {
           'Documentación completa: requisitos, diseño, estimación de costos y riesgos.',
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
-        repoNote: 'Repositorio público próximamente',
+        repo: 'https://github.com/JuanVaccarezza06/sullivanmor-websystem',
         reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
@@ -170,7 +170,7 @@ const es = {
         title: 'Página comercial — KiwiToken',
         period: 'Agosto 2026',
         summary:
-          'Página para una plataforma de inversión agrícola, pensada para una feria internacional: el visitante escanea un código QR y agenda una reunión desde el celular.',
+          'Página para una plataforma de inversión agrícola: presenta el proyecto, permite descargar el material comercial y agendar una videollamada con el equipo.',
         points: [
           'Me encargué de todo: entender lo que necesitaban, presupuestar, diseñar, programar y publicar.',
           'Sitio en español e inglés, con agenda conectada a Google Calendar y Google Meet.',
@@ -185,14 +185,14 @@ const es = {
   labs: {
     eyebrow: 'Laboratorios',
     title: 'Laboratorios de ciberseguridad',
-    note: 'Prácticas de la diplomatura en entornos de prueba, con informe propio. Es formación, no experiencia laboral.',
+    note: 'Prácticas de la Diplomatura en Ciberseguridad en entornos controlados. Cada una está documentada en un informe técnico propio con la metodología, los hallazgos y cómo detectar o prevenir el ataque.',
     items: [
-      { area: 'Forense', title: 'Investigación de una computadora infectada', summary: 'Reconstruí desde la memoria un ataque de troyano bancario: cómo entró, cómo se escondió y adónde enviaba los datos.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
-      { area: 'Redes', title: 'Espionaje dentro de una red', summary: 'Intercepté el tráfico entre dos equipos sin que lo notaran y documenté cómo detectarlo.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
-      { area: 'Ataque', title: 'Caída de un sitio por saturación', summary: 'Dejé fuera de servicio un servidor web agotando sus recursos y estudié cómo detectarlo a tiempo.', tools: ['DoS', 'GoldenEye'] },
-      { area: 'Contraseñas', title: 'Fortaleza de contraseñas', summary: 'Rompí contraseñas guardadas con un método antiguo: lo que más protege es una contraseña robusta.', tools: ['Hashcat', 'MD5'] },
-      { area: 'Reconocimiento', title: 'Relevamiento de una red', summary: 'Mapeé equipos, servicios y tráfico de una red y lo documenté en un informe.', tools: ['Nmap', 'Wireshark'] },
-      { area: 'Riesgo', title: 'Riesgo, nube e IA', summary: 'Cuánto puede costar un incidente, quién responde por qué en la nube y qué pide el BCRA.', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
+      { area: 'Forense', title: 'Análisis forense de memoria: troyano bancario', summary: 'Análisis de un volcado de memoria de un equipo comprometido: identificación de los procesos maliciosos, del vector de infección (PDF malicioso, CVE-2007-5659), de las técnicas de ocultamiento y de las conexiones usadas para exfiltrar datos.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
+      { area: 'Redes', title: 'Man-in-the-Middle por ARP spoofing', summary: 'Envenenamiento de las tablas ARP de dos equipos para interceptar su tráfico de forma transparente, análisis de la captura e indicadores para detectar el ataque en la red.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
+      { area: 'Disponibilidad', title: 'Denegación de servicio sobre un servidor web', summary: 'Saturación de un servidor HTTP por agotamiento de conexiones hasta dejarlo fuera de servicio, y análisis de los patrones de tráfico que permiten detectarlo y mitigarlo.', tools: ['DoS', 'GoldenEye'] },
+      { area: 'Contraseñas', title: 'Cracking de hashes MD5', summary: 'Recuperación de contraseñas almacenadas con MD5 usando Hashcat, y conclusiones sobre algoritmos de hash obsoletos y políticas de contraseñas.', tools: ['Hashcat', 'MD5'] },
+      { area: 'Reconocimiento', title: 'Reconocimiento y relevamiento de red', summary: 'Descubrimiento de hosts, escaneo de puertos y enumeración de servicios, complementado con captura de tráfico. Resultados consolidados en un informe.', tools: ['Nmap', 'Wireshark'] },
+      { area: 'Gobierno y riesgo', title: 'Riesgo, nube e IA', summary: 'Cuantificación del impacto económico de un incidente, modelo de responsabilidad compartida en la nube, arquitectura Zero Trust según NIST SP 800-207 y requisitos regulatorios del BCRA (Com. A 7724).', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
     ] as Lab[],
   },
   education: {
@@ -231,6 +231,7 @@ const es = {
     languagesLabel: 'Idiomas',
     languages: ['Español · nativo', 'Inglés · B1-B2, lectura técnica fluida'],
   },
+  cv: { label: 'Descargar CV', url: 'cv/CV-Juan-Pablo-Vaccarezza-ES.pdf' },
   contact: {
     eyebrow: 'Contacto',
     title: 'Trabajemos juntos',
@@ -247,7 +248,7 @@ const es = {
 type Content = typeof es;
 
 const en: Content = {
-  meta: { role: 'Security Engineer', location: 'Mar del Plata, Argentina' },
+  meta: { role: 'Software Developer', roleShort: 'Software Developer', location: 'Mar del Plata, Argentina' },
   nav: [
     { id: 'perfil', label: 'What I do' },
     { id: 'experiencia', label: 'Experience' },
@@ -257,13 +258,13 @@ const en: Content = {
     { id: 'contacto', label: 'Contact' },
   ],
   hero: {
-    tagline: 'Secure development · Security architecture · Risk and infrastructure cost analysis',
+    tagline: 'Websites · Custom systems · Cybersecurity',
     intro:
-      'I build web systems and make sure they are secure: only the right people get in, your data stays protected and every dollar spent on technology makes sense.',
+      'I build websites and custom systems for companies and entrepreneurs, with security as a priority: only the right people have access, information stays protected and every dollar spent on technology makes sense.',
     ctaPrimary: 'View experience',
     ctaSecondary: 'Get in touch',
     terminal: {
-      role: 'Security Engineer',
+      role: 'software-developer',
       studies: ['cybersecurity-diploma (UP, 2026)', 'programming-associate-degree (UTN, 2025)'],
       status: 'building secure systems',
     },
@@ -275,8 +276,8 @@ const en: Content = {
     items: [
       { title: 'Web development', text: 'Fast landing pages and websites, multilingual, built so visitors ask, book or buy.' },
       { title: 'Custom systems', text: 'Management, inventory and e-commerce: web apps that replace spreadsheets, paperwork and manual tasks.' },
-      { title: 'Application security', text: 'Each person sees and does only what they should, and nothing is exposed without need. Security is planned from day one.' },
-      { title: 'Risk and cost analysis', text: 'Before investing, I compare options: what each alternative costs and which risk it prevents.' },
+      { title: 'Cybersecurity', text: 'I protect your website or system: each person sees and does only what they should, and nothing is exposed without need.' },
+      { title: 'Advice before you invest', text: 'I help you decide: what each option costs, what makes sense and which risks it prevents.' },
     ],
   },
   experience: {
@@ -288,29 +289,29 @@ const en: Content = {
         company: 'Confidential',
         period: 'May 2026 – Present',
         meta: 'Part-time · Hybrid · Mar del Plata',
-        summary: 'Building a software product within a technology team.',
+        summary: 'Building a computer vision system with a microservices architecture, within a technology team.',
         blocks: [
           {
             title: 'Cybersecurity',
             period: 'Since October 2026',
             points: [
               'Designed and implemented how users sign in: secure login, external accounts and permissions based on each person’s role.',
-              'Separated internal services so only what is needed is exposed, and removed passwords and keys from the code.',
+              'Kept the internal parts of the system hidden so only what is needed is visible, and stored passwords and keys somewhere safe.',
               'Restricted database permissions so each part of the system accesses only what it needs.',
               'Added per-device sign-out, password recovery and invitation-only user onboarding.',
-              'Checked the system for known vulnerabilities and ranked what to fix first by impact.',
+              'Looked for known security flaws and ranked which to fix first by the damage they could cause.',
               'Compared server costs using my own measurements so the team could decide based on data.',
               'Presented the security strategy to technical leadership and to clients.',
             ],
           },
           {
-            title: 'Development and platform',
+            title: 'Development and infrastructure',
             period: 'May – October 2026',
             points: [
               'Packaged the whole system so it installs the same way on any server, automatically.',
-              'Built end-to-end features that connect different services of the system.',
-              'Improved the performance of the most demanding processes in the system.',
-              'Set up system monitoring dashboards, plus a testing tool.',
+              'Built end-to-end features in an event-driven microservices architecture.',
+              'Optimized image processing to take advantage of the graphics card (GPU).',
+              'Built screens to see at any time how the system is running, plus a tool to test it.',
               'Set up secure access for the team.',
             ],
           },
@@ -327,7 +328,7 @@ const en: Content = {
             title: '',
             period: '',
             points: [
-              'Sales website for KiwiToken, an agricultural investment platform, built so a visitor can book a meeting from their phone in under a minute.',
+              'Sales website for KiwiToken, an agricultural investment platform, built so visitors can learn about the project and book a meeting from their phone.',
               'Income and expense tracking system for a construction company, replacing the paper ledger and adding backups.',
             ],
           },
@@ -354,7 +355,7 @@ const en: Content = {
           'Full documentation: requirements, design, cost estimate and risks.',
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
-        repoNote: 'Public repository coming soon',
+        repo: 'https://github.com/JuanVaccarezza06/sullivanmor-websystem',
         reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
@@ -363,7 +364,7 @@ const en: Content = {
         title: 'Sales website — KiwiToken',
         period: 'August 2026',
         summary:
-          'Website for an agricultural investment platform, built for an international trade fair: visitors scan a QR code and book a meeting from their phone.',
+          'Website for an agricultural investment platform: it presents the project and lets visitors download the sales material and book a video call with the team.',
         points: [
           'I handled everything: understanding their needs, quoting, designing, building and publishing.',
           'Spanish and English site, with booking connected to Google Calendar and Google Meet.',
@@ -378,14 +379,14 @@ const en: Content = {
   labs: {
     eyebrow: 'Labs',
     title: 'Cybersecurity labs',
-    note: 'Diploma exercises in test environments, each with my own report. This is training, not work experience.',
+    note: 'Hands-on exercises from the Cybersecurity Diploma, run in controlled environments. Each one is documented in my own technical report covering methodology, findings and how to detect or prevent the attack.',
     items: [
-      { area: 'Forensics', title: 'Investigating an infected computer', summary: 'Rebuilt a banking-trojan attack from memory: how it got in, how it hid and where it sent the data.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
-      { area: 'Network', title: 'Eavesdropping inside a network', summary: 'Intercepted traffic between two computers unnoticed and documented how to detect it.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
-      { area: 'Attack', title: 'Taking a site down by overload', summary: 'Knocked a web server offline by exhausting its resources and studied how to detect it early.', tools: ['DoS', 'GoldenEye'] },
-      { area: 'Passwords', title: 'Password strength', summary: 'Cracked passwords stored with an outdated method: a strong password is what protects you most.', tools: ['Hashcat', 'MD5'] },
-      { area: 'Recon', title: 'Network reconnaissance', summary: 'Mapped devices, services and traffic on a network and documented it in a report.', tools: ['Nmap', 'Wireshark'] },
-      { area: 'Risk', title: 'Risk, cloud and AI', summary: 'What an incident can cost, who is responsible for what in the cloud and what Argentine banking rules require.', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
+      { area: 'Forensics', title: 'Memory forensics: banking trojan', summary: 'Analysis of a memory dump from a compromised host: identifying the malicious processes, the infection vector (malicious PDF, CVE-2007-5659), the hiding techniques and the connections used to exfiltrate data.', tools: ['Volatility', 'VirusTotal', 'CVE-2007-5659'], featured: true },
+      { area: 'Network', title: 'Man-in-the-Middle via ARP spoofing', summary: 'Poisoned the ARP tables of two hosts to transparently intercept their traffic, analyzed the capture and defined indicators to detect the attack on the network.', tools: ['MITM', 'Ettercap', 'Wireshark'] },
+      { area: 'Availability', title: 'Denial of service against a web server', summary: 'Overloaded an HTTP server by exhausting its connections until it went down, and analyzed the traffic patterns that allow detecting and mitigating it.', tools: ['DoS', 'GoldenEye'] },
+      { area: 'Passwords', title: 'Cracking MD5 hashes', summary: 'Recovered passwords stored as MD5 hashes with Hashcat, with conclusions on obsolete hashing algorithms and password policies.', tools: ['Hashcat', 'MD5'] },
+      { area: 'Recon', title: 'Network reconnaissance and survey', summary: 'Host discovery, port scanning and service enumeration, complemented by traffic capture. Results consolidated in a report.', tools: ['Nmap', 'Wireshark'] },
+      { area: 'Governance & risk', title: 'Risk, cloud and AI', summary: 'Quantifying the financial impact of an incident, the cloud shared responsibility model, Zero Trust architecture per NIST SP 800-207 and Argentine central bank (BCRA) requirements (Com. A 7724).', tools: ['Zero Trust', 'NIST', 'BCRA A 7724'] },
     ],
   },
   education: {
@@ -424,6 +425,7 @@ const en: Content = {
     languagesLabel: 'Languages',
     languages: ['Spanish · native', 'English · B1-B2, fluent technical reading'],
   },
+  cv: { label: 'Download resume', url: 'cv/CV-Juan-Pablo-Vaccarezza-EN.pdf' },
   contact: {
     eyebrow: 'Contact',
     title: "Let's work together",

@@ -11,7 +11,7 @@
       <img src="favicon.svg" alt="" width="34" height="34" class="h-8 w-8 shrink-0 sm:h-[34px] sm:w-[34px]" />
       <span class="min-w-0 leading-tight">
         <span class="block truncate text-sm font-semibold text-fg">Juan Pablo Vaccarezza</span>
-        <span class="block font-mono text-[11px] text-muted">{{ t().meta.role }}</span>
+        <span class="block font-mono text-[11px] text-muted">{{ t().meta.roleShort }}</span>
       </span>
     </button>
 
@@ -91,6 +91,9 @@
           <button type="button" (click)="go('contacto')" class="rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent/60">
             {{ t().hero.ctaSecondary }}
           </button>
+          <a [href]="t().cv.url" download class="rounded-md px-3 py-2.5 text-sm font-semibold text-muted underline-offset-4 transition hover:text-fg hover:underline">
+            ↓ {{ t().cv.label }}
+          </a>
         </div>
       </div>
 
@@ -362,6 +365,13 @@
             <p class="mt-1 truncate text-fg group-hover:text-accent">/in/juanpablovaccarezza</p>
           </div>
           <span class="text-muted group-hover:text-accent">↗</span>
+        </a>
+        <a [href]="t().cv.url" download class="card group flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-mono text-xs text-muted">CV</p>
+            <p class="mt-1 truncate text-fg group-hover:text-accent">{{ t().cv.label }} (PDF)</p>
+          </div>
+          <span class="text-muted group-hover:text-accent">↓</span>
         </a>
         @if (links.github) {
           <a [href]="links.github" target="_blank" rel="noopener noreferrer" class="card group flex items-center justify-between gap-4">
