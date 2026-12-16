@@ -58,7 +58,7 @@ export interface Lab {
 const es = {
   meta: { role: 'Desarrollador de software', roleShort: 'Desarrollador de software', location: 'Mar del Plata, Argentina' },
   nav: [
-    { id: 'perfil', label: 'Qué hago' },
+    { id: 'perfil', label: 'A qué me dedico' },
     { id: 'experiencia', label: 'Experiencia' },
     { id: 'proyectos', label: 'Proyectos' },
     { id: 'formacion', label: 'Formación' },
@@ -78,7 +78,7 @@ const es = {
     },
   },
   pillars: {
-    eyebrow: 'Qué hago',
+    eyebrow: 'A qué me dedico',
     title: 'Servicios y especialización',
     note: 'Para empresas y emprendedores: análisis inicial sin costo y presupuesto claro.',
     items: [
