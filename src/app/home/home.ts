@@ -108,8 +108,25 @@ export class Home implements AfterViewInit, OnDestroy {
         }),
       { threshold: 0.35 },
     );
-    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => videos.observe(v));
-    this.observers.push(reveal, videos);
+    // Empieza a descargar cada reel un poco antes de que llegue a la pantalla,
+    // para que ya esté listo cuando el visitante lo ve.
+    const preload = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const v = e.target as HTMLVideoElement;
+          v.preload = 'auto';
+          // load() reinicia el video: solo si todavía no empezó a cargarse.
+          if (v.readyState === 0 && v.paused) v.load();
+          preload.unobserve(v);
+        }),
+      { rootMargin: '800px 0px' },
+    );
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+      videos.observe(v);
+      preload.observe(v);
+    });
+    this.observers.push(reveal, videos, preload);
   }
 
   ngOnDestroy(): void {

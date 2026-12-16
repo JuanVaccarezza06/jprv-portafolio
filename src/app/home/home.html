@@ -231,7 +231,7 @@
                 <div class="reel-stage">
                   <button type="button" class="phone" (click)="openReel(r)" [attr.aria-label]="t().ui.watchReel + ': ' + p.title">
                     <video class="phone-screen" data-autoplay muted loop playsinline preload="none" [poster]="r.poster" aria-hidden="true">
-                      <source [src]="r.mp4" type="video/mp4" />
+                      <source [src]="r.card" type="video/mp4" />
                     </video>
                     <span class="phone-notch" aria-hidden="true"></span>
                     <span class="phone-cta">

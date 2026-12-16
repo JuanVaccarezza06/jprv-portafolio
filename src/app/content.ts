@@ -8,7 +8,7 @@ export const LINKS = {
   email: 'juanpirvaccarezza@gmail.com',
   linkedin: 'https://www.linkedin.com/in/juanpablovaccarezza/',
   // Poner la URL cuando haya repositorios públicos.
-  github: 'https://github.com/JuanVaccarezza06' as string | null,
+  github: null as string | null,
 };
 
 export interface Project {
@@ -29,6 +29,8 @@ export interface Project {
 
 export interface Reel {
   mp4: string;
+  // Versión liviana y sin sonido (360x640) para el celular de la tarjeta.
+  card: string;
   poster: string;
 }
 
@@ -162,7 +164,7 @@ const es = {
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
         repo: 'https://github.com/JuanVaccarezza06/sullivanmor-websystem',
-        reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
+        reel: { mp4: 'reels/inmobiliario.mp4', card: 'reels/inmobiliario-card.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
         id: 'kiwitoken',
@@ -178,7 +180,7 @@ const es = {
         ],
         stack: ['React', 'Next.js', 'Vercel'],
         link: { label: 'Ver sitio', url: 'https://kiwitoken.online/es' },
-        reel: { mp4: 'reels/kiwitoken.mp4', poster: 'reels/kiwitoken.jpg' },
+        reel: { mp4: 'reels/kiwitoken.mp4', card: 'reels/kiwitoken-card.mp4', poster: 'reels/kiwitoken.jpg' },
       },
     ] as Project[],
   },
@@ -356,7 +358,7 @@ const en: Content = {
         ],
         stack: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'Angular 20', 'Tailwind', 'MySQL', 'Docker Compose'],
         repo: 'https://github.com/JuanVaccarezza06/sullivanmor-websystem',
-        reel: { mp4: 'reels/inmobiliario.mp4', poster: 'reels/inmobiliario.jpg' },
+        reel: { mp4: 'reels/inmobiliario.mp4', card: 'reels/inmobiliario-card.mp4', poster: 'reels/inmobiliario.jpg' },
       },
       {
         id: 'kiwitoken',
@@ -372,7 +374,7 @@ const en: Content = {
         ],
         stack: ['React', 'Next.js', 'Vercel'],
         link: { label: 'Visit site', url: 'https://kiwitoken.online/es' },
-        reel: { mp4: 'reels/kiwitoken.mp4', poster: 'reels/kiwitoken.jpg' },
+        reel: { mp4: 'reels/kiwitoken.mp4', card: 'reels/kiwitoken-card.mp4', poster: 'reels/kiwitoken.jpg' },
       },
     ],
   },
